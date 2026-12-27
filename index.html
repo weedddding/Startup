@@ -1,1069 +1,553 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barat Invitation | Daughter of Tariq Mehmood (Niazi) &amp; Muhammad Ahmad</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Romantic Script, Elegant Serif & Arabic Calligraphy -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barat Invitation | Muhammad Ahmad &amp; Daughter of Tariq Mehmood (Niazi)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Romantic Script, Elegant Serif & Arabic Calligraphy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 
-    <style>
-        /* Custom Theme Tokens */
-        :root {
-            --lilac-bg: #f6ebf3;
-            --lilac-deep: #e6d0e3;
-            --blush-bg: #fdf2f6;
-            --ivory-card: #fcf6f0;
-            --maroon-main: #6e1f45;
-            --maroon-accent: #8a2c56;
-            --maroon-dark: #4a122e;
-            --gold-main: #c59d5f;
-            --gold-light: #e4cc9a;
-            --text-dark: #3f2433;
-            --text-muted: #6e4e5e;
-        }
+  <style>
+    :root {
+      --lilac-bg: #f6ebf3;
+      --lilac-deep: #e6d0e3;
+      --blush-bg: #fdf2f6;
+      --ivory-card: #fcf6f0;
+      --maroon-main: #6e1f45;
+      --maroon-accent: #8a2c56;
+      --gold-soft: #c9a15a;
+      --gold-light: #e7cfa0;
+      --text-dark: #4a2a38;
+      --text-muted: #7a5264;
+    }
 
-        body {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            background: linear-gradient(180deg, #ead7e7 0%, #f8edf4 28%, #fcf1f4 60%, #ead5e4 100%);
-            color: var(--text-dark);
-            overflow-x: hidden;
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-        }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: linear-gradient(180deg, var(--lilac-bg) 0%, var(--blush-bg) 40%, #f9eef4 75%, var(--lilac-deep) 100%);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
 
-        /* Silk linen subtle texture */
-        .silk-texture {
-            background-color: #e2cae0;
-            background-image:
-                repeating-linear-gradient(0deg, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 1px, transparent 1px, transparent 3px),
-                repeating-linear-gradient(90deg, rgba(110,31,69,0.04) 0px, rgba(110,31,69,0.04) 1px, transparent 1px, transparent 4px),
-                radial-gradient(circle at 50% 35%, rgba(255,245,252,0.75) 0%, rgba(214,182,210,0.45) 70%, rgba(182,140,178,0.65) 100%);
-        }
+    .font-script { font-family: 'Alex Brush', cursive; }
+    .font-arabic { font-family: 'Amiri', serif; }
 
-        .font-script {
-            font-family: 'Great Vibes', 'Alex Brush', cursive;
-        }
+    /* Falling Rose Petals */
+    #petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -10%;
+      background: radial-gradient(circle at 30% 30%, #f9d1df, #d98aa8);
+      border-radius: 60% 40% 60% 40%;
+      opacity: 0.65;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(115vh) rotate(360deg) translateX(40px); opacity: 0; }
+    }
 
-        .font-serif-title {
-            font-family: 'Playfair Display', serif;
-        }
+    /* Interactive Opening Curtain */
+    #opening-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #f4e2ee 0%, #dfc0d8 60%, #cca4c4 100%);
+      transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 20px;
+      text-align: center;
+    }
+    #opening-curtain.opened {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    .ribbon-band {
+      position: relative;
+      width: 100vw;
+      height: 28px;
+      background: linear-gradient(180deg, #9d456d 0%, #6e1f45 50%, #501331 100%);
+      box-shadow: 0 6px 18px rgba(80, 19, 49, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 22px 0;
+    }
+    .satin-bow-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.35s ease;
+    }
+    .satin-bow-btn:hover { transform: scale(1.05); }
+    .pearl-pull {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      animation: bounceSoft 2.2s infinite;
+    }
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
 
-        .font-arabic {
-            font-family: 'Amiri', serif;
-        }
+    /* Ornate Card Framing */
+    .ornate-card {
+      background: var(--ivory-card);
+      border: 1.5px solid var(--gold-soft);
+      box-shadow: 0 18px 45px rgba(110, 31, 69, 0.12), inset 0 0 0 6px rgba(255,255,255,0.65), inset 0 0 0 7px rgba(201,161,90,0.45);
+      border-radius: 24px;
+      position: relative;
+    }
+    .corner-flourish {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      opacity: 0.78;
+      pointer-events: none;
+    }
 
-        /* Decorative Gold Card Frames */
-        .ivory-card {
-            background: linear-gradient(160deg, #fffdf9 0%, #fcf4ea 55%, #f7ebdc 100%);
-            border: 1.5px solid var(--gold-main);
-            box-shadow:
-                0 0 0 5px rgba(252, 246, 240, 0.92),
-                0 0 0 6.5px rgba(197, 157, 95, 0.55),
-                0 22px 45px -15px rgba(74, 18, 46, 0.22);
-        }
+    /* Calendar Heart Marker */
+    .heart-date {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      z-index: 1;
+    }
+    .heart-date::before {
+      content: "❤";
+      position: absolute;
+      font-size: 2.35rem;
+      color: var(--maroon-accent);
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      filter: drop-shadow(0 3px 6px rgba(110,31,69,0.28));
+    }
 
-        .arch-card {
-            border-radius: 999px 999px 24px 24px;
-            background: linear-gradient(180deg, #fffdf9 0%, #fbf2e7 100%);
-            border: 1.5px solid var(--gold-main);
-            box-shadow:
-                0 0 0 5px rgba(252, 246, 240, 0.9),
-                0 0 0 6.5px rgba(197, 157, 95, 0.5),
-                0 20px 42px -14px rgba(74, 18, 46, 0.18);
-        }
+    /* Wax Seal Monogram */
+    .wax-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #9b3564, #6e1f45 65%, #4a122e);
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 8px 20px rgba(74, 18, 46, 0.35), inset 0 0 8px rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9ead2;
+      margin: -34px auto 12px;
+      font-size: 1.55rem;
+    }
 
-        /* Wax Seal Monogram */
-        .wax-seal {
-            background: radial-gradient(circle at 35% 30%, #a5426d 0%, #7d234c 48%, #4d102c 100%);
-            box-shadow:
-                0 8px 20px rgba(74, 18, 46, 0.35),
-                inset 0 2px 4px rgba(255, 220, 235, 0.35),
-                inset 0 -3px 6px rgba(40, 5, 22, 0.55);
-            border: 2px solid #d4af73;
-        }
-
-        /* Opening Curtain Animation */
-        #opening-curtain {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease;
-        }
-
-        #opening-curtain.curtain-open {
-            transform: translateY(-105%);
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        /* Gentle Swing for Pearl Charm */
-        @keyframes gentleSwing {
-            0%, 100% { transform: rotate(-4deg); }
-            50% { transform: rotate(4deg); }
-        }
-        .swing-charm {
-            transform-origin: top center;
-            animation: gentleSwing 3.4s ease-in-out infinite;
-        }
-
-        /* Subtle Pulse for Pull Hint */
-        @keyframes floatDown {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(6px); }
-        }
-        .float-down {
-            animation: floatDown 2s ease-in-out infinite;
-        }
-
-        /* Scroll Reveal Animations */
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Floating Action Buttons */
-        .fab-btn {
-            background: rgba(255, 251, 246, 0.92);
-            border: 1.5px solid var(--gold-main);
-            color: var(--maroon-main);
-            box-shadow: 0 8px 24px rgba(74, 18, 46, 0.2);
-            backdrop-filter: blur(8px);
-            transition: transform 0.2s ease, background-color 0.2s ease;
-        }
-        .fab-btn:hover {
-            transform: scale(1.06);
-            background: #fff9f2;
-        }
-        .fab-btn.playing {
-            animation: musicPulse 2.2s ease-in-out infinite;
-        }
-        @keyframes musicPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(138, 44, 86, 0.45), 0 8px 24px rgba(74, 18, 46, 0.2); }
-            50% { box-shadow: 0 0 0 10px rgba(138, 44, 86, 0), 0 8px 24px rgba(74, 18, 46, 0.2); }
-        }
-
-        /* Falling Petals Canvas */
-        #petals-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 20;
-        }
-
-        /* Drawn Heart Animation on Calendar Date */
-        @keyframes heartBeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
-        }
-        .heart-highlight {
-            animation: heartBeat 2.4s ease-in-out infinite;
-        }
-
-        /* Phone-card centered container on wide screens */
-        .invitation-shell {
-            max-width: 480px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 30;
-            box-shadow: 0 0 60px rgba(110, 31, 69, 0.14);
-            background: linear-gradient(180deg, rgba(250, 238, 246, 0.92) 0%, rgba(253, 243, 247, 0.96) 45%, rgba(246, 230, 241, 0.95) 100%);
-        }
-
-        /* Toast Notification */
-        #toast-msg {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-100px);
-            z-index: 200;
-            transition: transform 0.35s ease, opacity 0.35s ease;
-            opacity: 0;
-        }
-        #toast-msg.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-    </style>
+    /* Floating Controls */
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: rgba(252, 246, 240, 0.94);
+      border: 1.5px solid var(--gold-soft);
+      color: var(--maroon-main);
+      box-shadow: 0 6px 18px rgba(110, 31, 69, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 40;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .floating-btn:hover { transform: scale(1.08); background: #fff; }
+  </style>
 </head>
-<body class="antialiased selection:bg-[#8a2c56] selection:text-white">
+<body>
 
-    <!-- Falling Rose Petals Background Canvas -->
-    <canvas id="petals-canvas"></canvas>
+  <!-- Falling Rose Petals Layer -->
+  <div id="petals-container" aria-hidden="true"></div>
 
-    <!-- Custom Toast Message Box (replaces alert()) -->
-    <div id="toast-msg" class="px-5 py-2.5 rounded-full bg-[#6e1f45] text-[#fcf6f0] text-sm font-serif-title shadow-xl border border-[#c59d5f] whitespace-nowrap">
-        Notification
+  <!-- 1. Interactive "Pull the pearls" Opening Curtain -->
+  <div id="opening-curtain">
+    <p class="font-arabic text-2xl sm:text-3xl text-[#6e1f45] mb-2" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p class="tracking-[0.28em] uppercase text-xs font-semibold text-[#7a5264] mb-3">Barat Invitation</p>
+
+    <h1 class="font-script text-5xl sm:text-6xl text-[#6e1f45] leading-tight">Muhammad Ahmad</h1>
+    <p class="text-sm italic text-[#7a5264] my-1">&amp;</p>
+    <p class="font-script text-5xl sm:text-6xl text-[#6e1f45] leading-tight px-4">Daughter of Tariq Mehmood <span class="text-[#8a2c56]">(Niazi)</span></p>
+    <p class="text-xs tracking-[0.22em] uppercase text-[#7a5264] mt-3">22 January 2027 &bull; Faisalabad</p>
+
+    <div class="ribbon-band">
+      <button type="button" onclick="openInvitation()" class="satin-bow-btn" aria-label="Pull the pearls to open invitation">
+        <!-- Grand Satin Bow SVG -->
+        <svg width="260" height="165" viewBox="0 0 260 165" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-2xl max-w-[82vw] h-auto">
+          <defs>
+            <linearGradient id="bowGrad" x1="0" y1="0" x2="260" y2="165" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c97299"/>
+              <stop offset="45%" stop-color="#8a2c56"/>
+              <stop offset="100%" stop-color="#501331"/>
+            </linearGradient>
+            <linearGradient id="bowHighlight" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e8a4c2" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#8a2c56" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="pearlGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#fdf4e7"/>
+              <stop offset="100%" stop-color="#d8b982"/>
+            </radialGradient>
+          </defs>
+          <!-- Flowing Ribbon Tails -->
+          <path d="M118 76 C100 112, 74 134, 48 158 L78 148 L96 158 C108 130, 120 104, 126 80 Z" fill="url(#bowGrad)"/>
+          <path d="M142 76 C160 112, 186 134, 212 158 L182 148 L164 158 C152 130, 140 104, 134 80 Z" fill="url(#bowGrad)"/>
+          <!-- Outer Fuller Loops -->
+          <path d="M124 68 C82 6, 12 10, 18 68 C22 108, 86 96, 124 76 Z" fill="url(#bowGrad)"/>
+          <path d="M136 68 C178 6, 248 10, 242 68 C238 108, 174 96, 136 76 Z" fill="url(#bowGrad)"/>
+          <!-- Inner Satin Fold Highlights -->
+          <path d="M116 66 C84 26, 36 28, 38 64 C40 84, 86 78, 116 70 Z" fill="url(#bowHighlight)"/>
+          <path d="M144 66 C176 26, 224 28, 222 64 C220 84, 174 78, 144 70 Z" fill="url(#bowHighlight)"/>
+          <!-- Center Knot -->
+          <rect x="110" y="48" width="40" height="40" rx="12" fill="#6e1f45" stroke="#e7cfa0" stroke-width="2"/>
+          <!-- Gleaming Pearl Drop -->
+          <line x1="130" y1="88" x2="130" y2="112" stroke="#e7cfa0" stroke-width="2.5"/>
+          <circle cx="130" cy="118" r="8.5" fill="url(#pearlGrad)" stroke="#c9a15a" stroke-width="1.5"/>
+        </svg>
+      </button>
     </div>
 
-    <!-- ==========================================
-         OPENING CURTAIN: "PULL THE PEARLS"
-         ========================================== -->
-    <div id="opening-curtain" class="silk-texture px-4 py-8 text-center">
-        <!-- Top Decorative Floral Corners -->
-        <svg class="absolute top-0 left-0 w-44 sm:w-56 h-auto opacity-85 pointer-events-none" viewBox="0 0 220 180" fill="none">
-            <path d="M0 0 C50 20, 90 10, 120 45 C140 70, 120 95, 95 90" stroke="#c59d5f" stroke-width="1.5" fill="none"/>
-            <circle cx="38" cy="36" r="24" fill="#eab8c9" opacity="0.85"/>
-            <circle cx="38" cy="36" r="15" fill="#d994ad" opacity="0.7"/>
-            <circle cx="38" cy="36" r="7" fill="#c59d5f" opacity="0.6"/>
-            <circle cx="82" cy="22" r="15" fill="#d7b3d9" opacity="0.85"/>
-            <circle cx="18" cy="82" r="16" fill="#f3d4de" opacity="0.9"/>
-            <circle cx="62" cy="70" r="10" fill="#c59d5f" opacity="0.5"/>
-            <ellipse cx="105" cy="48" rx="6" ry="12" transform="rotate(-35 105 48)" fill="#a8b08f" opacity="0.65"/>
-            <ellipse cx="28" cy="118" rx="5" ry="10" transform="rotate(15 28 118)" fill="#b898c9" opacity="0.65"/>
-        </svg>
-        <svg class="absolute top-0 right-0 w-44 sm:w-56 h-auto opacity-85 pointer-events-none scale-x-[-1]" viewBox="0 0 220 180" fill="none">
-            <path d="M0 0 C50 20, 90 10, 120 45 C140 70, 120 95, 95 90" stroke="#c59d5f" stroke-width="1.5" fill="none"/>
-            <circle cx="38" cy="36" r="24" fill="#eab8c9" opacity="0.85"/>
-            <circle cx="38" cy="36" r="15" fill="#d994ad" opacity="0.7"/>
-            <circle cx="38" cy="36" r="7" fill="#c59d5f" opacity="0.6"/>
-            <circle cx="82" cy="22" r="15" fill="#d7b3d9" opacity="0.85"/>
-            <circle cx="18" cy="82" r="16" fill="#f3d4de" opacity="0.9"/>
-            <circle cx="62" cy="70" r="10" fill="#c59d5f" opacity="0.5"/>
-            <ellipse cx="105" cy="48" rx="6" ry="12" transform="rotate(-35 105 48)" fill="#a8b08f" opacity="0.65"/>
-            <ellipse cx="28" cy="118" rx="5" ry="10" transform="rotate(15 28 118)" fill="#b898c9" opacity="0.65"/>
-        </svg>
-
-        <!-- Top Text Block -->
-        <div class="relative z-10 mt-10 sm:mt-14 max-w-md mx-auto">
-            <p class="font-arabic text-2xl sm:text-3xl text-[#6e1f45] tracking-wide mb-2 drop-shadow-sm" dir="rtl">
-                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-            </p>
-            <div class="flex items-center justify-center gap-3 my-2">
-                <span class="h-px w-10 bg-[#c59d5f]"></span>
-                <span class="uppercase tracking-[0.28em] text-[11px] sm:text-xs font-serif-title text-[#6e1f45] font-semibold">Barat Invitation</span>
-                <span class="h-px w-10 bg-[#c59d5f]"></span>
-            </div>
-
-            <h1 class="mt-3 text-[#4a122e] font-serif-title text-xl sm:text-2xl leading-snug">
-                Daughter of Tariq Mehmood
-                <span class="block text-sm sm:text-base italic text-[#8a2c56] font-normal">(Niazi)</span>
-            </h1>
-            <p class="font-script text-3xl text-[#c59d5f] leading-none my-1">&amp;</p>
-            <h2 class="font-script text-5xl sm:text-6xl text-[#8a2c56] leading-tight drop-shadow-sm">
-                Muhammad Ahmad
-            </h2>
-
-            <p class="mt-3 text-sm sm:text-base tracking-[0.14em] text-[#5e384b] font-medium">
-                22 January 2027 &nbsp;<span class="text-[#c59d5f]">◆</span>&nbsp; Faisalabad
-            </p>
-        </div>
-
-        <!-- Center Horizontal Satin Ribbon & Bow with Dangling Pearls -->
-        <div class="relative w-full flex flex-col items-center justify-center my-4 z-10">
-            <!-- Full-width horizontal satin ribbon band -->
-            <div class="w-full h-9 sm:h-10 absolute top-1/2 -translate-y-1/2 shadow-md"
-                 style="background: linear-gradient(180deg, #b56889 0%, #8e3d62 35%, #6e1f45 75%, #9f5274 100%); border-top: 1px solid rgba(255,230,240,0.4); border-bottom: 1px solid rgba(74,18,46,0.4);">
-            </div>
-
-            <!-- Interactive Pearl Strands & Bow Button -->
-            <button id="pull-pearls-btn" type="button" aria-label="Pull the pearls to open invitation"
-                    class="relative z-20 group focus:outline-none cursor-pointer flex flex-col items-center transition-transform duration-300 hover:scale-105 active:scale-95">
-                <!-- Maroon Satin Bow SVG -->
-                <svg class="w-56 sm:w-64 h-auto drop-shadow-xl" viewBox="0 0 260 150" fill="none">
-                    <defs>
-                        <linearGradient id="bowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#c47899"/>
-                            <stop offset="45%" stop-color="#8c395f"/>
-                            <stop offset="85%" stop-color="#5d1a38"/>
-                            <stop offset="100%" stop-color="#9e4d70"/>
-                        </linearGradient>
-                        <linearGradient id="bowDark" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#5e1b39"/>
-                            <stop offset="100%" stop-color="#3c0c22"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Left Ribbon Tail -->
-                    <path d="M122 72 L70 142 L98 134 L112 148 L130 78 Z" fill="url(#bowGrad)"/>
-                    <!-- Right Ribbon Tail -->
-                    <path d="M138 72 L190 142 L162 134 L148 148 L130 78 Z" fill="url(#bowGrad)"/>
-                    <!-- Left Loop -->
-                    <path d="M125 65 C85 18, 28 24, 34 65 C38 96, 86 95, 125 76 Z" fill="url(#bowGrad)" stroke="#d695b1" stroke-width="0.6"/>
-                    <path d="M118 66 C86 38, 52 44, 54 66 C56 80, 86 82, 118 72 Z" fill="url(#bowDark)" opacity="0.45"/>
-                    <!-- Right Loop -->
-                    <path d="M135 65 C175 18, 232 24, 226 65 C222 96, 174 95, 135 76 Z" fill="url(#bowGrad)" stroke="#d695b1" stroke-width="0.6"/>
-                    <path d="M142 66 C174 38, 208 44, 206 66 C204 80, 174 82, 142 72 Z" fill="url(#bowDark)" opacity="0.45"/>
-                    <!-- Center Knot -->
-                    <rect x="114" y="50" width="32" height="36" rx="10" fill="url(#bowGrad)" stroke="#e4b2c6" stroke-width="0.8"/>
-                    <path d="M118 58 Q130 52 142 58" stroke="#f0c8d7" stroke-width="1.2" opacity="0.55" fill="none"/>
-                </svg>
-
-                <!-- Dangling Pearl & Gold Chandelier Charm -->
-                <div class="swing-charm -mt-12 flex flex-col items-center">
-                    <div class="w-0.5 h-10 bg-gradient-to-b from-[#e4cc9a] to-[#c59d5f]"></div>
-                    <svg class="w-10 h-14 drop-shadow-md" viewBox="0 0 40 56" fill="none">
-                        <circle cx="20" cy="4" r="3" fill="#fff7ee" stroke="#c59d5f" stroke-width="1"/>
-                        <path d="M20 7 C10 14, 7 24, 7 30 L33 30 C33 24, 30 14, 20 7 Z" fill="#8a2c56" stroke="#e4cc9a" stroke-width="1.4"/>
-                        <circle cx="14" cy="21" r="1.5" fill="#f7e2b2"/>
-                        <circle cx="20" cy="18" r="1.8" fill="#f7e2b2"/>
-                        <circle cx="26" cy="21" r="1.5" fill="#f7e2b2"/>
-                        <!-- Pearl Drops -->
-                        <line x1="11" y1="30" x2="11" y2="41" stroke="#c59d5f" stroke-width="0.9"/>
-                        <circle cx="11" cy="43" r="2.6" fill="#fff8f2" stroke="#c59d5f" stroke-width="0.6"/>
-                        <line x1="20" y1="30" x2="20" y2="48" stroke="#c59d5f" stroke-width="0.9"/>
-                        <circle cx="20" cy="51" r="3.4" fill="#fff8f2" stroke="#c59d5f" stroke-width="0.6"/>
-                        <line x1="29" y1="30" x2="29" y2="41" stroke="#c59d5f" stroke-width="0.9"/>
-                        <circle cx="29" cy="43" r="2.6" fill="#fff8f2" stroke="#c59d5f" stroke-width="0.6"/>
-                    </svg>
-                </div>
-
-                <!-- Decorative Pearl Garland Curves -->
-                <svg class="absolute top-12 w-72 sm:w-96 pointer-events-none opacity-90" viewBox="0 0 360 50" fill="none">
-                    <path d="M0 10 Q85 52 178 14 Q275 52 360 10" stroke="#fff7ef" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>
-                    <path d="M0 18 Q85 60 178 22 Q275 60 360 18" stroke="#e8cfa0" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
-                </svg>
-
-                <!-- Hint Text -->
-                <div class="mt-2 flex flex-col items-center">
-                    <span class="italic font-serif-title text-lg text-[#4a122e] tracking-wide group-hover:text-[#8a2c56] transition-colors">
-                        Pull the pearls
-                    </span>
-                    <svg class="w-5 h-5 text-[#6e1f45] float-down mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                    </svg>
-                </div>
-            </button>
-        </div>
-
-        <!-- Bottom Floral Border & Skip Button -->
-        <div class="relative w-full z-10 flex items-end justify-center pb-2">
-            <!-- Skip opening pill button -->
-            <button id="skip-opening-btn" type="button"
-                    class="fixed bottom-5 right-5 z-30 px-4 py-2 rounded-full bg-[#fffaf4]/90 border border-[#c59d5f] text-[#6e1f45] italic font-serif-title text-sm shadow-lg hover:bg-white transition-all cursor-pointer">
-                Skip opening
-            </button>
-
-            <svg class="w-full max-w-md h-24 opacity-85 pointer-events-none" viewBox="0 0 400 100" fill="none">
-                <circle cx="80" cy="78" r="28" fill="#ebb9cb"/>
-                <circle cx="80" cy="78" r="16" fill="#d890aa"/>
-                <circle cx="80" cy="78" r="7" fill="#d9b26e"/>
-                <circle cx="200" cy="68" r="36" fill="#f1c7d5"/>
-                <circle cx="200" cy="68" r="22" fill="#dc98b2"/>
-                <circle cx="200" cy="68" r="10" fill="#d9b26e"/>
-                <circle cx="320" cy="78" r="28" fill="#ebb9cb"/>
-                <circle cx="320" cy="78" r="16" fill="#d890aa"/>
-                <circle cx="320" cy="78" r="7" fill="#d9b26e"/>
-                <circle cx="136" cy="86" r="18" fill="#d7b8db"/>
-                <circle cx="264" cy="86" r="18" fill="#d7b8db"/>
-            </svg>
-        </div>
-    </div>
-
-    <!-- ==========================================
-         MAIN INVITATION WRAPPER
-         ========================================== -->
-    <main id="main-invitation" class="invitation-shell min-h-screen overflow-hidden">
-
-        <!-- SECTION 1: HERO -->
-        <section id="home" class="relative min-h-[92vh] flex flex-col items-center justify-between text-center px-6 py-12 overflow-hidden">
-            <!-- Soft Arch Floral Background -->
-            <div class="absolute inset-0 pointer-events-none"
-                 style="background: radial-gradient(circle at 50% 25%, #fff9fb 0%, #f7e6f0 48%, #e4cce0 100%);">
-            </div>
-            <!-- Top Bokeh Light Circles -->
-            <div class="absolute top-16 left-8 w-24 h-24 rounded-full bg-white/45 blur-xl pointer-events-none"></div>
-            <div class="absolute top-32 right-6 w-28 h-28 rounded-full bg-[#f5cde0]/45 blur-2xl pointer-events-none"></div>
-            <div class="absolute bottom-24 left-12 w-32 h-32 rounded-full bg-[#e3c4e6]/45 blur-2xl pointer-events-none"></div>
-
-            <!-- Delicate Golden Arch Frame behind Hero Content -->
-            <div class="absolute inset-x-6 top-8 bottom-8 border border-[#c59d5f]/40 rounded-t-[999px] rounded-b-3xl pointer-events-none"></div>
-            <div class="absolute inset-x-8 top-10 bottom-10 border border-[#c59d5f]/25 rounded-t-[999px] rounded-b-2xl pointer-events-none"></div>
-
-            <!-- Hanging Floral Vines SVG -->
-            <svg class="absolute top-0 left-0 w-36 opacity-80 pointer-events-none" viewBox="0 0 160 220" fill="none">
-                <path d="M0 0 C30 60, 15 110, 45 160" stroke="#9d8d6f" stroke-width="1.2" opacity="0.6"/>
-                <circle cx="28" cy="40" r="14" fill="#d8a8dc" opacity="0.75"/>
-                <circle cx="16" cy="70" r="12" fill="#f0c0d0" opacity="0.8"/>
-                <circle cx="34" cy="95" r="9" fill="#c795cc" opacity="0.7"/>
-                <circle cx="26" cy="128" r="8" fill="#e6b7cb" opacity="0.7"/>
-                <circle cx="44" cy="154" r="6" fill="#d4a5d6" opacity="0.65"/>
-            </svg>
-            <svg class="absolute top-0 right-0 w-36 opacity-80 pointer-events-none scale-x-[-1]" viewBox="0 0 160 220" fill="none">
-                <path d="M0 0 C30 60, 15 110, 45 160" stroke="#9d8d6f" stroke-width="1.2" opacity="0.6"/>
-                <circle cx="28" cy="40" r="14" fill="#d8a8dc" opacity="0.75"/>
-                <circle cx="16" cy="70" r="12" fill="#f0c0d0" opacity="0.8"/>
-                <circle cx="34" cy="95" r="9" fill="#c795cc" opacity="0.7"/>
-                <circle cx="26" cy="128" r="8" fill="#e6b7cb" opacity="0.7"/>
-                <circle cx="44" cy="154" r="6" fill="#d4a5d6" opacity="0.65"/>
-            </svg>
-
-            <!-- Hero Top Content -->
-            <div class="relative z-10 mt-12">
-                <!-- Ornamental Islamic Crest SVG -->
-                <svg class="w-12 h-12 mx-auto mb-3 text-[#8a2c56]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M32 6 L38 22 L54 22 L41 32 L46 48 L32 38 L18 48 L23 32 L10 22 L26 22 Z" opacity="0.2" fill="currentColor"/>
-                    <path d="M32 8 C24 18, 22 24, 32 34 C42 24, 40 18, 32 8 Z"/>
-                    <path d="M32 56 C24 46, 22 40, 32 30 C42 40, 40 46, 32 56 Z"/>
-                    <path d="M8 32 C18 24, 24 22, 34 32 C24 42, 18 40, 8 32 Z"/>
-                    <path d="M56 32 C46 24, 40 22, 30 32 C40 42, 46 40, 56 32 Z"/>
-                    <circle cx="32" cy="32" r="4" fill="#c59d5f" stroke="none"/>
-                </svg>
-
-                <p class="font-arabic text-2xl sm:text-3xl text-[#6e1f45] mb-3" dir="rtl">
-                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-                </p>
-
-                <p class="uppercase tracking-[0.32em] text-xs font-serif-title text-[#8a2c56] font-semibold mb-4">
-                    Barat Invitation
-                </p>
-            </div>
-
-            <!-- Couple Names Centerpiece -->
-            <div class="relative z-10 my-auto py-4">
-                <p class="text-sm uppercase tracking-[0.22em] text-[#7a5265] mb-1">The Beloved</p>
-                <h1 class="font-serif-title text-2xl sm:text-3xl text-[#4a122e] leading-snug tracking-wide">
-                    Daughter of<br>
-                    <span class="font-semibold">Tariq Mehmood</span>
-                </h1>
-                <p class="text-base italic text-[#8a2c56] mt-0.5">(Niazi)</p>
-
-                <div class="flex items-center justify-center gap-3 my-3">
-                    <span class="h-px w-12 bg-gradient-to-r from-transparent to-[#c59d5f]"></span>
-                    <span class="font-script text-4xl text-[#c59d5f]">&amp;</span>
-                    <span class="h-px w-12 bg-gradient-to-l from-transparent to-[#c59d5f]"></span>
-                </div>
-
-                <h2 class="font-script text-5xl sm:text-6xl text-[#8a2c56] leading-tight">
-                    Muhammad Ahmad
-                </h2>
-
-                <div class="mt-7 inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/60 border border-[#c59d5f]/50 shadow-sm">
-                    <span class="text-sm font-serif-title text-[#4a122e] tracking-wider">22 January 2027</span>
-                    <span class="text-[#c59d5f] text-xs">◆</span>
-                    <span class="text-sm font-serif-title text-[#4a122e] tracking-wider">Faisalabad</span>
-                </div>
-            </div>
-
-            <!-- Scroll Button -->
-            <div class="relative z-10 mb-2">
-                <a href="#invitation"
-                   class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#fffaf4]/90 border border-[#c59d5f] text-[#6e1f45] italic font-serif-title text-base shadow-md hover:bg-white transition-all">
-                    <span>Our invitation</span>
-                    <svg class="w-4 h-4 float-down" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                    </svg>
-                </a>
-            </div>
-        </section>
-
-        <!-- SECTION 2: OUR INVITATION CARD -->
-        <section id="invitation" class="px-5 py-16 text-center reveal">
-            <h2 class="mb-8">
-                <span class="font-serif-title text-3xl text-[#4a122e]">Our </span>
-                <span class="font-script text-5xl text-[#8a2c56]">invitation</span>
-            </h2>
-
-            <div class="ivory-card relative rounded-2xl px-6 sm:px-8 py-10 max-w-md mx-auto">
-                <!-- Floral SVG Corners -->
-                <svg class="absolute top-1.5 left-1.5 w-16 h-16 opacity-85 pointer-events-none" viewBox="0 0 80 80" fill="none">
-                    <path d="M4 60 C4 20, 20 4, 60 4" stroke="#c59d5f" stroke-width="1" opacity="0.6"/>
-                    <circle cx="18" cy="18" r="10" fill="#eab8c9"/>
-                    <circle cx="18" cy="18" r="5" fill="#d489a3"/>
-                    <circle cx="34" cy="12" r="6" fill="#d8b4dc"/>
-                    <circle cx="12" cy="34" r="6" fill="#f2cedb"/>
-                </svg>
-                <svg class="absolute top-1.5 right-1.5 w-16 h-16 opacity-85 pointer-events-none scale-x-[-1]" viewBox="0 0 80 80" fill="none">
-                    <path d="M4 60 C4 20, 20 4, 60 4" stroke="#c59d5f" stroke-width="1" opacity="0.6"/>
-                    <circle cx="18" cy="18" r="10" fill="#eab8c9"/>
-                    <circle cx="18" cy="18" r="5" fill="#d489a3"/>
-                    <circle cx="34" cy="12" r="6" fill="#d8b4dc"/>
-                    <circle cx="12" cy="34" r="6" fill="#f2cedb"/>
-                </svg>
-
-                <p class="font-arabic text-xl text-[#8a2c56] mb-3" dir="rtl">
-                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-                </p>
-
-                <p class="italic font-serif-title text-lg text-[#8a2c56] mb-3">
-                    Dear family and friends,
-                </p>
-
-                <p class="text-lg sm:text-xl leading-relaxed text-[#4f3241]">
-                    <span class="font-semibold text-[#4a122e]">Mr. &amp; Mrs. Tariq Mehmood Awan</span><br>
-                    request the pleasure of your company at the Barat celebration of their beloved daughter
-                </p>
-
-                <!-- Divider -->
-                <div class="flex items-center justify-center gap-3 my-6">
-                    <span class="h-px flex-1 bg-[#c59d5f]/40"></span>
-                    <span class="text-[#c59d5f] text-sm">❖</span>
-                    <span class="h-px flex-1 bg-[#c59d5f]/40"></span>
-                </div>
-
-                <!-- Bride & Groom Display -->
-                <div class="space-y-4">
-                    <div>
-                        <p class="font-serif-title text-xl text-[#4a122e] font-semibold">
-                            Daughter of Tariq Mehmood
-                        </p>
-                        <p class="text-sm italic text-[#8a2c56] mt-0.5">(Niazi)</p>
-                        <p class="text-xs uppercase tracking-[0.2em] text-[#7c586a] mt-1">
-                            Beloved Daughter of Mr. &amp; Mrs. Tariq Mehmood Awan
-                        </p>
-                    </div>
-
-                    <p class="uppercase tracking-[0.28em] text-xs font-serif-title text-[#c59d5f] font-semibold py-1">
-                        — WITH —
-                    </p>
-
-                    <div>
-                        <p class="font-script text-4xl sm:text-5xl text-[#8a2c56] leading-tight">
-                            Muhammad Ahmad
-                        </p>
-                        <p class="text-sm italic text-[#6e4e5e] mt-1">
-                            Son of <span class="font-semibold text-[#4a122e]">Mr. Shahzad Siddique</span>
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Divider -->
-                <div class="flex items-center justify-center gap-3 my-6">
-                    <span class="h-px flex-1 bg-[#c59d5f]/40"></span>
-                    <span class="text-[#c59d5f] text-sm">❖</span>
-                    <span class="h-px flex-1 bg-[#c59d5f]/40"></span>
-                </div>
-
-                <p class="italic text-[#7c586a] text-base">With love &amp; prayers,</p>
-                <p class="font-script text-3xl text-[#8a2c56] mt-0.5">Both Families</p>
-            </div>
-        </section>
-
-        <!-- SECTION 3: SAVE THE DATE CALENDAR & COUNTDOWN -->
-        <section id="save-the-date" class="px-5 py-14 text-center reveal">
-            <h2 class="mb-10">
-                <span class="font-serif-title text-3xl text-[#4a122e]">Save the </span>
-                <span class="font-script text-5xl text-[#8a2c56]">date</span>
-            </h2>
-
-            <div class="relative max-w-sm mx-auto pt-7">
-                <!-- Wax Seal Monogram Crest -->
-                <div class="wax-seal w-20 h-20 rounded-full flex items-center justify-center mx-auto absolute top-0 left-1/2 -translate-x-1/2 z-20">
-                    <span class="font-script text-2xl text-[#fcf0db] tracking-wide">T &amp; A</span>
-                </div>
-
-                <!-- Dotted Gold Arc Above -->
-                <svg class="w-48 h-12 mx-auto -mb-2 pointer-events-none" viewBox="0 0 200 50" fill="none">
-                    <path d="M20 45 A 80 42 0 0 1 180 45" stroke="#c59d5f" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
-                </svg>
-
-                <!-- Arched Calendar Card -->
-                <div class="arch-card px-6 pt-12 pb-8 relative z-10">
-                    <p class="mb-5">
-                        <span class="font-script text-4xl text-[#8a2c56]">January</span>
-                        <span class="font-serif-title text-xl text-[#8c6838] ml-2">2027</span>
-                    </p>
-
-                    <!-- Weekday Headers -->
-                    <div class="grid grid-cols-7 gap-y-2 text-xs font-serif-title text-[#8c6838] font-semibold mb-3">
-                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-                    </div>
-
-                    <!-- January 2027 Dates (Jan 1, 2027 is Friday -> 5 empty slots) -->
-                    <div class="grid grid-cols-7 gap-y-2.5 text-base font-serif-title text-[#4a122e] items-center">
-                        <span></span><span></span><span></span><span></span><span></span>
-                        <span>1</span><span>2</span>
-                        <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
-                        <span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
-                        <span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-                        <!-- 22 January Highlighted with Maroon Heart -->
-                        <span class="relative inline-flex items-center justify-center font-bold text-[#6e1f45]">
-                            <svg class="heart-highlight absolute w-10 h-10 text-[#8a2c56]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                            </svg>
-                            <span class="relative z-10 text-sm">22</span>
-                        </span>
-                        <span>23</span>
-                        <span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
-                        <span>31</span>
-                    </div>
-
-                    <!-- Live Countdown Timer -->
-                    <div class="mt-7 pt-5 border-t border-[#c59d5f]/35">
-                        <p class="uppercase tracking-[0.22em] text-[10px] text-[#7c586a] mb-3 font-serif-title">Counting down the moments</p>
-                        <div class="grid grid-cols-4 gap-2 text-center">
-                            <div class="bg-[#fffaf4] border border-[#c59d5f]/40 rounded-xl py-2 px-1">
-                                <div id="cd-days" class="font-serif-title text-xl font-bold text-[#6e1f45]">00</div>
-                                <div class="text-[10px] uppercase tracking-wider text-[#7c586a]">Days</div>
-                            </div>
-                            <div class="bg-[#fffaf4] border border-[#c59d5f]/40 rounded-xl py-2 px-1">
-                                <div id="cd-hours" class="font-serif-title text-xl font-bold text-[#6e1f45]">00</div>
-                                <div class="text-[10px] uppercase tracking-wider text-[#7c586a]">Hours</div>
-                            </div>
-                            <div class="bg-[#fffaf4] border border-[#c59d5f]/40 rounded-xl py-2 px-1">
-                                <div id="cd-mins" class="font-serif-title text-xl font-bold text-[#6e1f45]">00</div>
-                                <div class="text-[10px] uppercase tracking-wider text-[#7c586a]">Mins</div>
-                            </div>
-                            <div class="bg-[#fffaf4] border border-[#c59d5f]/40 rounded-xl py-2 px-1">
-                                <div id="cd-secs" class="font-serif-title text-xl font-bold text-[#6e1f45]">00</div>
-                                <div class="text-[10px] uppercase tracking-wider text-[#7c586a]">Secs</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Add to Calendar Button -->
-                <button id="add-calendar-btn" type="button"
-                        class="mt-6 inline-flex items-center gap-2 text-sm font-serif-title font-semibold text-[#6e1f45] border-b-2 border-[#6e1f45] pb-0.5 hover:text-[#8a2c56] hover:border-[#8a2c56] transition-colors cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                    <span>Add to calendar</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- SECTION 4: BARAT CEREMONY DETAILS -->
-        <section id="barat" class="px-5 py-16 text-center reveal">
-            <!-- Golden Ornamental Fan SVG Header -->
-            <div class="flex justify-center mb-3">
-                <svg class="w-60 sm:w-72 h-auto drop-shadow-md" viewBox="0 0 260 130" fill="none">
-                    <defs>
-                        <linearGradient id="fanGold" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#f2d59b"/>
-                            <stop offset="50%" stop-color="#c9954c"/>
-                            <stop offset="100%" stop-color="#8b5a22"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Fan Pleats -->
-                    <path d="M130 112 L14 82 A 120 120 0 0 1 246 82 Z" fill="url(#fanGold)" stroke="#7a4c1b" stroke-width="1"/>
-                    <g stroke="#fff3d4" stroke-width="1.2" opacity="0.75">
-                        <line x1="130" y1="112" x2="28" y2="54"/>
-                        <line x1="130" y1="112" x2="54" y2="30"/>
-                        <line x1="130" y1="112" x2="88" y2="14"/>
-                        <line x1="130" y1="112" x2="130" y2="8"/>
-                        <line x1="130" y1="112" x2="172" y2="14"/>
-                        <line x1="130" y1="112" x2="206" y2="30"/>
-                        <line x1="130" y1="112" x2="232" y2="54"/>
-                    </g>
-                    <!-- Subtle scalloped inner arc -->
-                    <path d="M52 78 A 82 82 0 0 1 208 78" stroke="#fff4dc" stroke-width="1.2" stroke-dasharray="3 5" fill="none"/>
-                    <!-- Center Medallion -->
-                    <circle cx="130" cy="108" r="20" fill="#8b4e1e" stroke="#f2d59b" stroke-width="2"/>
-                    <circle cx="130" cy="108" r="14" fill="none" stroke="#f2d59b" stroke-width="1" stroke-dasharray="2 3"/>
-                    <circle cx="130" cy="108" r="5" fill="#f2d59b"/>
-                </svg>
-            </div>
-
-            <h2 class="font-script text-6xl text-[#8a2c56] -mt-4 mb-2 drop-shadow-sm">
-                Barat
-            </h2>
-
-            <p class="text-base font-serif-title font-semibold text-[#8c5224] tracking-wide mb-4">
-                Friday, 22 January 2027 &nbsp;◆&nbsp; 1:00 PM – 4:00 PM
-            </p>
-
-            <div class="ivory-card rounded-2xl px-6 py-8 max-w-sm mx-auto">
-                <p class="uppercase tracking-[0.26em] text-xs text-[#8a2c56] font-serif-title font-semibold mb-2">
-                    Venue
-                </p>
-                <h3 class="font-serif-title text-2xl text-[#4a122e] font-semibold">
-                    Taj Mahal Marquee
-                </h3>
-                <p class="text-base italic text-[#6e4e5e] mt-1">
-                    Samundari Road, Faisalabad
-                </p>
-
-                <div class="flex items-center justify-center gap-2 my-5">
-                    <span class="h-px w-10 bg-[#c59d5f]/50"></span>
-                    <span class="w-1.5 h-1.5 rotate-45 bg-[#c59d5f]"></span>
-                    <span class="h-px w-10 bg-[#c59d5f]/50"></span>
-                </div>
-
-                <p class="uppercase tracking-[0.26em] text-xs text-[#8a2c56] font-serif-title font-semibold mb-1">
-                    Time
-                </p>
-                <p class="font-serif-title text-lg text-[#4a122e] font-medium mb-6">
-                    1:00 PM – 4:00 PM
-                </p>
-
-                <!-- Google Maps Button -->
-                <a href="https://www.google.com/maps/search/?api=1&query=Taj+Mahal+Marquee+Samundari+Road+Faisalabad"
-                   target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#6e1f45] text-[#fcf6f0] text-sm font-serif-title tracking-wide shadow-md hover:bg-[#8a2c56] transition-colors">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    <span>Open in Google Maps</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- SECTION 5: AWAITING YOUR ARRIVAL -->
-        <section id="arrival" class="px-5 py-14 text-center reveal">
-            <div class="ivory-card rounded-2xl px-6 py-10 max-w-sm mx-auto relative">
-                <svg class="w-12 h-6 mx-auto mb-2 text-[#c59d5f]" viewBox="0 0 80 24" fill="none">
-                    <path d="M0 12 Q20 0 40 12 Q60 24 80 12" stroke="currentColor" stroke-width="1.2"/>
-                    <circle cx="40" cy="12" r="3" fill="currentColor"/>
-                </svg>
-
-                <p class="uppercase tracking-[0.26em] text-xs font-serif-title text-[#8a2c56] font-semibold mb-1">
-                    With Warm Regards
-                </p>
-                <h2 class="font-script text-4xl text-[#6e1f45] mb-6">
-                    Awaiting Your Arrival
-                </h2>
-
-                <ul class="space-y-3 text-lg font-serif-title text-[#4a122e]">
-                    <li class="flex items-center justify-center gap-2">
-                        <span class="text-[#c59d5f] text-xs">✦</span>
-                        <span>Mr. &amp; Mrs. Tariq Mehmood Awan</span>
-                    </li>
-                    <li class="flex items-center justify-center gap-2">
-                        <span class="text-[#c59d5f] text-xs">✦</span>
-                        <span>Mr. &amp; Mrs. Muzzamal Awan</span>
-                    </li>
-                    <li class="flex items-center justify-center gap-2">
-                        <span class="text-[#c59d5f] text-xs">✦</span>
-                        <span>Bilal Awan</span>
-                    </li>
-                    <li class="flex items-center justify-center gap-2">
-                        <span class="text-[#c59d5f] text-xs">✦</span>
-                        <span>Ali Awan</span>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- SECTION 6: CLOSING FOOTER -->
-        <footer class="relative px-6 pt-12 pb-20 text-center reveal overflow-hidden">
-            <!-- Maroon Satin Bow SVG -->
-            <div class="flex flex-col items-center mb-5">
-                <svg class="w-40 h-auto drop-shadow-lg" viewBox="0 0 260 150" fill="none">
-                    <path d="M122 72 L70 142 L98 134 L112 148 L130 78 Z" fill="url(#bowGrad)"/>
-                    <path d="M138 72 L190 142 L162 134 L148 148 L130 78 Z" fill="url(#bowGrad)"/>
-                    <path d="M125 65 C85 18, 28 24, 34 65 C38 96, 86 95, 125 76 Z" fill="url(#bowGrad)"/>
-                    <path d="M135 65 C175 18, 232 24, 226 65 C222 96, 174 95, 135 76 Z" fill="url(#bowGrad)"/>
-                    <rect x="114" y="50" width="32" height="36" rx="10" fill="url(#bowGrad)"/>
-                </svg>
-            </div>
-
-            <p class="italic font-serif-title text-2xl text-[#4a122e] mb-2">
-                See you in Faisalabad.
-            </p>
-
-            <p class="font-serif-title text-lg text-[#4a122e]">
-                Daughter of Tariq Mehmood <span class="italic text-[#8a2c56] text-sm">(Niazi)</span>
-            </p>
-            <p class="font-script text-3xl text-[#c59d5f] leading-none my-1">&amp;</p>
-            <p class="font-script text-4xl text-[#8a2c56] mb-6">
-                Muhammad Ahmad
-            </p>
-
-            <button id="back-to-top-btn" type="button"
-                    class="inline-block text-sm font-serif-title font-semibold text-[#6e1f45] border-b-2 border-[#6e1f45] pb-0.5 hover:text-[#8a2c56] hover:border-[#8a2c56] transition-colors cursor-pointer">
-                Back to the beginning
-            </button>
-
-            <!-- Bottom Decorative Floral Garland -->
-            <svg class="w-full max-w-md h-20 mx-auto mt-10 opacity-80 pointer-events-none" viewBox="0 0 400 90" fill="none">
-                <circle cx="70" cy="70" r="24" fill="#ebb9cb"/>
-                <circle cx="70" cy="70" r="13" fill="#d890aa"/>
-                <circle cx="200" cy="60" r="32" fill="#f1c7d5"/>
-                <circle cx="200" cy="60" r="18" fill="#dc98b2"/>
-                <circle cx="200" cy="60" r="8" fill="#d9b26e"/>
-                <circle cx="330" cy="70" r="24" fill="#ebb9cb"/>
-                <circle cx="330" cy="70" r="13" fill="#d890aa"/>
-            </svg>
-        </footer>
-    </main>
-
-    <!-- ==========================================
-         PERSISTENT FLOATING UI CONTROLS
-         ========================================== -->
-    <!-- Bottom-Left: Music Toggle Button (Web Audio Ambient Harp) -->
-    <button id="music-toggle-btn" type="button" aria-label="Toggle Background Music"
-            class="fab-btn fixed bottom-5 left-5 z-50 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer">
-        <svg id="music-icon-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
-        </svg>
-        <svg id="music-icon-on" class="w-5 h-5 hidden text-[#8a2c56]" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-        </svg>
+    <button type="button" onclick="openInvitation()" class="pearl-pull text-[#6e1f45] mt-6 cursor-pointer bg-transparent border-none">
+      <span class="italic text-lg font-medium">Pull the pearls</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M6 9l6 6 6-6"/>
+      </svg>
     </button>
 
-    <!-- Bottom-Right: Quick Navigation Menu Button -->
-    <button id="menu-toggle-btn" type="button" aria-label="Open Navigation Menu"
-            class="fab-btn fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
+    <button type="button" onclick="openInvitation()" class="fixed bottom-6 right-6 bg-[#fcf6f0]/90 border border-[#c9a15a] text-[#6e1f45] text-xs px-4 py-2 rounded-full italic shadow-md cursor-pointer">
+      Skip opening
     </button>
+  </div>
 
-    <!-- Quick Jump Drawer Overlay -->
-    <div id="nav-drawer" class="fixed inset-0 z-50 bg-[#3a1125]/45 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300 flex items-end sm:items-center justify-center p-4">
-        <div class="ivory-card w-full max-w-xs rounded-2xl p-6 text-center transform translate-y-6 transition-transform duration-300" id="nav-drawer-panel">
-            <div class="flex items-center justify-between mb-4 border-b border-[#c59d5f]/40 pb-3">
-                <span class="font-script text-3xl text-[#8a2c56]">Navigation</span>
-                <button id="menu-close-btn" type="button" class="text-[#6e1f45] hover:text-[#8a2c56] text-xl font-bold px-2 cursor-pointer">&times;</button>
-            </div>
-            <nav class="flex flex-col space-y-3 font-serif-title text-lg text-[#4a122e]">
-                <a href="#home" class="nav-link hover:text-[#8a2c56] py-1">Home</a>
-                <a href="#invitation" class="nav-link hover:text-[#8a2c56] py-1">Our Invitation</a>
-                <a href="#save-the-date" class="nav-link hover:text-[#8a2c56] py-1">Save the Date</a>
-                <a href="#barat" class="nav-link hover:text-[#8a2c56] py-1">Barat Details &amp; Venue</a>
-                <a href="#arrival" class="nav-link hover:text-[#8a2c56] py-1">Awaiting Your Arrival</a>
-            </nav>
+  <!-- Main Invitation Content -->
+  <main class="max-w-xl mx-auto px-4 py-10 space-y-12 relative z-20">
+
+    <!-- HERO SECTION -->
+    <section id="top" class="text-center pt-6 pb-4">
+      <p class="font-arabic text-3xl sm:text-4xl text-[#6e1f45] mb-4" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <div class="inline-block border-y border-[#c9a15a]/70 px-6 py-1 mb-5">
+        <p class="tracking-[0.3em] uppercase text-xs font-semibold text-[#8a2c56]">Barat Celebration</p>
+      </div>
+
+      <!-- Groom First -->
+      <h1 class="font-script text-6xl sm:text-7xl text-[#6e1f45] leading-none">Muhammad Ahmad</h1>
+      <p class="text-sm uppercase tracking-[0.2em] text-[#7a5264] mt-2">Son of Mr. Shahzad Siddique</p>
+
+      <p class="font-script text-3xl text-[#c9a15a] my-3">&amp;</p>
+
+      <!-- Bride Second -->
+      <h2 class="font-script text-5xl sm:text-6xl text-[#6e1f45] leading-tight">Daughter of Tariq Mehmood</h2>
+      <p class="text-base italic text-[#8a2c56] mt-0.5">(Niazi)</p>
+
+      <p class="mt-6 text-sm tracking-[0.22em] uppercase text-[#7a5264]">
+        22 January 2027 &bull; Faisalabad
+      </p>
+
+      <a href="#invitation" class="inline-flex items-center gap-2 mt-7 bg-[#fcf6f0] border border-[#c9a15a] text-[#6e1f45] px-6 py-2.5 rounded-full text-sm italic shadow-sm hover:shadow-md transition">
+        Our Invitation
+        <span>↓</span>
+      </a>
+    </section>
+
+    <!-- 6. Ornate Ivory Invitation Card -->
+    <section id="invitation" class="ornate-card px-6 py-10 sm:px-10 text-center">
+      <!-- Gold Corner Flourishes -->
+      <svg class="corner-flourish top-2 left-2" viewBox="0 0 60 60" fill="none">
+        <path d="M6 54 V18 C6 11 11 6 18 6 H54" stroke="#c9a15a" stroke-width="1.6"/>
+        <circle cx="16" cy="16" r="3" fill="#d98aa8"/>
+        <circle cx="28" cy="10" r="2" fill="#c9a15a"/>
+        <circle cx="10" cy="28" r="2" fill="#c9a15a"/>
+      </svg>
+      <svg class="corner-flourish top-2 right-2 rotate-90" viewBox="0 0 60 60" fill="none">
+        <path d="M6 54 V18 C6 11 11 6 18 6 H54" stroke="#c9a15a" stroke-width="1.6"/>
+        <circle cx="16" cy="16" r="3" fill="#d98aa8"/>
+        <circle cx="28" cy="10" r="2" fill="#c9a15a"/>
+        <circle cx="10" cy="28" r="2" fill="#c9a15a"/>
+      </svg>
+      <svg class="corner-flourish bottom-2 left-2 -rotate-90" viewBox="0 0 60 60" fill="none">
+        <path d="M6 54 V18 C6 11 11 6 18 6 H54" stroke="#c9a15a" stroke-width="1.6"/>
+        <circle cx="16" cy="16" r="3" fill="#d98aa8"/>
+        <circle cx="28" cy="10" r="2" fill="#c9a15a"/>
+        <circle cx="10" cy="28" r="2" fill="#c9a15a"/>
+      </svg>
+      <svg class="corner-flourish bottom-2 right-2 rotate-180" viewBox="0 0 60 60" fill="none">
+        <path d="M6 54 V18 C6 11 11 6 18 6 H54" stroke="#c9a15a" stroke-width="1.6"/>
+        <circle cx="16" cy="16" r="3" fill="#d98aa8"/>
+        <circle cx="28" cy="10" r="2" fill="#c9a15a"/>
+        <circle cx="10" cy="28" r="2" fill="#c9a15a"/>
+      </svg>
+
+      <h3 class="text-3xl text-[#6e1f45] mb-1">Our <span class="font-script text-4xl text-[#8a2c56]">invitation</span></h3>
+      <p class="italic text-[#7a5264] text-base mb-5">Dear family and friends,</p>
+
+      <p class="text-lg leading-relaxed text-[#4a2a38] max-w-md mx-auto">
+        <strong>Mr. &amp; Mrs. Tariq Mehmood Awan</strong><br>
+        request the pleasure of your company at the Barat celebration of
+      </p>
+
+      <div class="my-6 py-5 border-y border-[#c9a15a]/40 space-y-3">
+        <!-- Groom Mentioned FIRST -->
+        <div>
+          <p class="font-script text-5xl text-[#6e1f45] leading-tight">Muhammad Ahmad</p>
+          <p class="text-sm uppercase tracking-[0.14em] text-[#7a5264]">Son of Mr. Shahzad Siddique</p>
         </div>
-    </div>
 
-    <!-- ==========================================
-         JAVASCRIPT INTERACTIVITY
-         ========================================== -->
-    <script>
-        (function () {
-            /* 1. Toast Notification Helper (replaces alert()) */
-            const toastEl = document.getElementById('toast-msg');
-            let toastTimer = null;
-            function showToast(message) {
-                toastEl.textContent = message;
-                toastEl.classList.add('show');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
-            }
+        <p class="text-xs tracking-[0.35em] uppercase font-semibold text-[#c9a15a] py-1">WITH</p>
 
-            /* 2. Opening Curtain Logic */
-            const curtain = document.getElementById('opening-curtain');
-            const pullBtn = document.getElementById('pull-pearls-btn');
-            const skipBtn = document.getElementById('skip-opening-btn');
+        <!-- Bride Mentioned SECOND -->
+        <div>
+          <p class="font-script text-5xl text-[#6e1f45] leading-tight">Daughter of Tariq Mehmood</p>
+          <p class="text-base italic text-[#8a2c56]">(Niazi)</p>
+        </div>
+      </div>
 
-            function openInvitation(startMusic) {
-                curtain.classList.add('curtain-open');
-                document.body.style.overflowY = 'auto';
-                if (startMusic && !isMusicPlaying) {
-                    toggleMusic();
-                }
-            }
+      <p class="italic text-[#7a5264] text-sm">With love &amp; prayers,</p>
+      <p class="font-script text-3xl text-[#6e1f45] mt-1">Both our families</p>
+    </section>
 
-            pullBtn.addEventListener('click', () => openInvitation(true));
-            skipBtn.addEventListener('click', () => openInvitation(false));
+    <!-- 7. Save the Date Section -->
+    <section id="save-the-date" class="text-center">
+      <h3 class="text-3xl text-[#6e1f45] mb-8">Save the <span class="font-script text-4xl text-[#8a2c56]">date</span></h3>
 
-            /* 3. Ambient Harp / Music-Box Melody via Web Audio API */
-            let audioCtx = null;
-            let musicInterval = null;
-            let isMusicPlaying = false;
-            const musicBtn = document.getElementById('music-toggle-btn');
-            const iconOff = document.getElementById('music-icon-off');
-            const iconOn = document.getElementById('music-icon-on');
+      <div class="ornate-card px-6 pb-8 pt-4 max-w-sm mx-auto rounded-t-[140px]">
+        <div class="wax-seal font-script">M&amp;T</div>
 
-            // Gentle romantic pentatonic harp progression frequencies
-            const melodyNotes = [
-                392.00, 493.88, 587.33, 659.25, 587.33, 493.88,
-                329.63, 493.88, 587.33, 739.99, 659.25, 587.33,
-                349.23, 440.00, 523.25, 659.25, 523.25, 440.00,
-                392.00, 493.88, 587.33, 783.99, 659.25, 587.33
-            ];
-            let noteIdx = 0;
+        <p class="font-script text-4xl text-[#8a2c56]">January <span class="font-serif text-xl text-[#4a2a38]">2027</span></p>
 
-            function playHarpNote(freq) {
-                if (!audioCtx) return;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
-                gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 2.1);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 2.2);
-            }
+        <div class="grid grid-cols-7 gap-y-3 text-sm mt-5 text-[#4a2a38]">
+          <span class="text-[#7a5264] font-semibold">Su</span>
+          <span class="text-[#7a5264] font-semibold">Mo</span>
+          <span class="text-[#7a5264] font-semibold">Tu</span>
+          <span class="text-[#7a5264] font-semibold">We</span>
+          <span class="text-[#7a5264] font-semibold">Th</span>
+          <span class="text-[#7a5264] font-semibold">Fr</span>
+          <span class="text-[#7a5264] font-semibold">Sa</span>
 
-            function toggleMusic() {
-                try {
-                    if (!isMusicPlaying) {
-                        if (!audioCtx) {
-                            const AudioContext = window.AudioContext || window.webkitAudioContext;
-                            audioCtx = new AudioContext();
-                        }
-                        if (audioCtx.state === 'suspended') audioCtx.resume();
-                        playHarpNote(melodyNotes[noteIdx % melodyNotes.length]);
-                        noteIdx++;
-                        musicInterval = setInterval(() => {
-                            playHarpNote(melodyNotes[noteIdx % melodyNotes.length]);
-                            noteIdx++;
-                        }, 650);
-                        isMusicPlaying = true;
-                        musicBtn.classList.add('playing');
-                        iconOff.classList.add('hidden');
-                        iconOn.classList.remove('hidden');
-                        showToast('♪ Music playing');
-                    } else {
-                        clearInterval(musicInterval);
-                        isMusicPlaying = false;
-                        musicBtn.classList.remove('playing');
-                        iconOff.classList.remove('hidden');
-                        iconOn.classList.add('hidden');
-                        showToast('Music paused');
-                    }
-                } catch (err) {
-                    showToast('Audio unavailable in this browser');
-                }
-            }
-            musicBtn.addEventListener('click', toggleMusic);
+          <!-- Jan 1, 2027 starts on Friday -->
+          <span></span><span></span><span></span><span></span><span></span><span>1</span><span>2</span>
+          <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+          <span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+          <span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+          <span class="heart-date">22</span>
+          <span>23</span>
+          <span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+          <span>31</span>
+        </div>
 
-            /* 4. Quick Navigation Drawer */
-            const navDrawer = document.getElementById('nav-drawer');
-            const navPanel = document.getElementById('nav-drawer-panel');
-            const menuToggle = document.getElementById('menu-toggle-btn');
-            const menuClose = document.getElementById('menu-close-btn');
+        <button type="button" onclick="downloadICS()" class="mt-6 inline-block text-sm font-semibold text-[#6e1f45] underline underline-offset-4 hover:text-[#8a2c56] cursor-pointer bg-transparent border-none">
+          Add to calendar
+        </button>
+      </div>
 
-            function openDrawer() {
-                navDrawer.classList.remove('opacity-0', 'pointer-events-none');
-                navPanel.classList.remove('translate-y-6');
-            }
-            function closeDrawer() {
-                navDrawer.classList.add('opacity-0', 'pointer-events-none');
-                navPanel.classList.add('translate-y-6');
-            }
+      <!-- Live Countdown Timer -->
+      <div class="grid grid-cols-4 gap-2 max-w-sm mx-auto mt-6">
+        <div class="ornate-card py-3 rounded-xl">
+          <p id="cd-days" class="text-2xl font-bold text-[#6e1f45]">00</p>
+          <p class="text-[11px] uppercase tracking-wider text-[#7a5264]">Days</p>
+        </div>
+        <div class="ornate-card py-3 rounded-xl">
+          <p id="cd-hours" class="text-2xl font-bold text-[#6e1f45]">00</p>
+          <p class="text-[11px] uppercase tracking-wider text-[#7a5264]">Hours</p>
+        </div>
+        <div class="ornate-card py-3 rounded-xl">
+          <p id="cd-mins" class="text-2xl font-bold text-[#6e1f45]">00</p>
+          <p class="text-[11px] uppercase tracking-wider text-[#7a5264]">Mins</p>
+        </div>
+        <div class="ornate-card py-3 rounded-xl">
+          <p id="cd-secs" class="text-2xl font-bold text-[#6e1f45]">00</p>
+          <p class="text-[11px] uppercase tracking-wider text-[#7a5264]">Secs</p>
+        </div>
+      </div>
+    </section>
 
-            menuToggle.addEventListener('click', openDrawer);
-            menuClose.addEventListener('click', closeDrawer);
-            navDrawer.addEventListener('click', (e) => {
-                if (e.target === navDrawer) closeDrawer();
-            });
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.addEventListener('click', closeDrawer);
-            });
+    <!-- 8. Barat Event Details -->
+    <section id="barat" class="ornate-card px-6 py-10 text-center">
+      <div class="w-16 h-1 bg-[#c9a15a] mx-auto mb-5 rounded-full"></div>
+      <h3 class="font-script text-6xl text-[#8a2c56] leading-none mb-2">Barat</h3>
+      <p class="text-sm font-semibold tracking-wider text-[#6e1f45] uppercase">Fri, 22 January 2027 &bull; 1:00 PM – 4:00 PM</p>
 
-            /* 5. Back to Beginning Button */
-            document.getElementById('back-to-top-btn').addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
+      <div class="my-6">
+        <p class="text-2xl font-semibold text-[#4a2a38]">Taj Mahal Marquee</p>
+        <p class="text-base italic text-[#7a5264]">Samundari Road, Faisalabad</p>
+      </div>
 
-            /* 6. Live Countdown Timer to 22 Jan 2027, 1:00 PM PKT */
-            const targetDate = new Date('2027-01-22T13:00:00+05:00').getTime();
-            const dEl = document.getElementById('cd-days');
-            const hEl = document.getElementById('cd-hours');
-            const mEl = document.getElementById('cd-mins');
-            const sEl = document.getElementById('cd-secs');
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="https://www.google.com/maps/search/?api=1&query=Taj+Mahal+Marquee+Samundari+Road+Faisalabad" target="_blank" rel="noopener noreferrer" class="bg-[#6e1f45] text-[#fcf6f0] px-6 py-2.5 rounded-full text-sm tracking-wide hover:bg-[#8a2c56] transition shadow-sm">
+          Open Google Maps
+        </a>
+        <button type="button" onclick="downloadICS()" class="border border-[#c9a15a] text-[#6e1f45] px-6 py-2.5 rounded-full text-sm hover:bg-[#f6ebf3] transition cursor-pointer bg-transparent">
+          Save Date
+        </button>
+      </div>
+    </section>
 
-            function updateCountdown() {
-                const now = Date.now();
-                const diff = Math.max(0, targetDate - now);
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const mins = Math.floor((diff / (1000 * 60)) % 60);
-                const secs = Math.floor((diff / 1000) % 60);
-                dEl.textContent = String(days).padStart(2, '0');
-                hEl.textContent = String(hours).padStart(2, '0');
-                mEl.textContent = String(mins).padStart(2, '0');
-                sEl.textContent = String(secs).padStart(2, '0');
-            }
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
+    <!-- 9. Awaiting Your Arrival -->
+    <section id="family" class="ornate-card px-6 py-9 text-center">
+      <p class="tracking-[0.26em] uppercase text-xs font-semibold text-[#8a2c56] mb-4">Awaiting Your Arrival</p>
+      <div class="space-y-2 text-lg text-[#4a2a38]">
+        <p class="font-semibold">Mr. &amp; Mrs. Tariq Mehmood Awan</p>
+        <p>Mr. &amp; Mrs. Muzzamal Awan</p>
+        <p>Bilal Awan</p>
+        <p>Ali Awan</p>
+      </div>
+    </section>
 
-            /* 7. Add to Calendar (.ics file download) */
-            document.getElementById('add-calendar-btn').addEventListener('click', () => {
-                const icsContent = [
-                    'BEGIN:VCALENDAR',
-                    'VERSION:2.0',
-                    'PRODID:-//Barat Invitation//EN',
-                    'BEGIN:VEVENT',
-                    'DTSTART:20270122T080000Z',
-                    'DTEND:20270122T110000Z',
-                    'SUMMARY:Barat Celebration - Daughter of Tariq Mehmood (Niazi) & Muhammad Ahmad',
-                    'LOCATION:Taj Mahal Marquee, Samundari Road, Faisalabad',
-                    'DESCRIPTION:Mr. & Mrs. Tariq Mehmood Awan request the pleasure of your company at the Barat celebration of their beloved daughter with Muhammad Ahmad (Son of Mr. Shahzad Siddique). Time: 1:00 PM - 4:00 PM.',
-                    'END:VEVENT',
-                    'END:VCALENDAR'
-                ].join('\r\n');
+    <!-- 10. Closing Section -->
+    <section class="text-center pb-16 pt-4">
+      <p class="text-lg italic text-[#4a2a38]">We look forward to celebrating with you in Faisalabad.</p>
+      <p class="font-script text-4xl text-[#6e1f45] mt-2">The Awan Family</p>
+      <a href="#top" class="inline-block mt-6 text-sm text-[#6e1f45] underline underline-offset-4 hover:text-[#8a2c56]">
+        Back to the beginning
+      </a>
+    </section>
 
-                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'Barat-Invitation-22-Jan-2027.ics';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('Calendar invite downloaded!');
-            });
+  </main>
 
-            /* 8. Scroll Reveal Animations */
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, { threshold: 0.12 });
+  <!-- 3. Floating Music & Replay Controls -->
+  <button type="button" id="music-toggle" class="floating-btn left-5" aria-label="Toggle music" onclick="toggleMusic()">
+    <span id="music-icon" class="text-lg">♪</span>
+  </button>
 
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  <button type="button" class="floating-btn right-5" aria-label="Replay opening" onclick="replayOpening()">
+    <span class="text-base">↻</span>
+  </button>
 
-            /* 9. Falling Pink Rose Petals Canvas Animation */
-            const canvas = document.getElementById('petals-canvas');
-            const ctx = canvas.getContext('2d');
-            let width, height;
-            const petals = [];
-            const PETAL_COUNT = 22;
+  <script>
+    // Falling Rose Petals
+    const petalsContainer = document.getElementById('petals-container');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const size = Math.random() * 10 + 7;
+      p.style.width = size + 'px';
+      p.style.height = (size * 1.35) + 'px';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (Math.random() * 7 + 7) + 's';
+      p.style.animationDelay = (Math.random() * 8) + 's';
+      petalsContainer.appendChild(p);
+    }
 
-            function resizeCanvas() {
-                width = canvas.width = window.innerWidth;
-                height = canvas.height = window.innerHeight;
-            }
-            resizeCanvas();
-            window.addEventListener('resize', resizeCanvas);
+    // Opening Curtain Controls
+    function openInvitation() {
+      document.getElementById('opening-curtain').classList.add('opened');
+    }
+    function replayOpening() {
+      document.getElementById('opening-curtain').classList.remove('opened');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-            for (let i = 0; i < PETAL_COUNT; i++) {
-                petals.push({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    size: 5 + Math.random() * 6,
-                    speedY: 0.55 + Math.random() * 0.9,
-                    speedX: (Math.random() - 0.5) * 0.6,
-                    angle: Math.random() * Math.PI * 2,
-                    spin: (Math.random() - 0.5) * 0.03,
-                    opacity: 0.35 + Math.random() * 0.4,
-                    color: i % 2 === 0 ? '#dca0b8' : '#e8b6ca'
-                });
-            }
+    // Countdown Timer to 22 January 2027, 1:00 PM PKT
+    const eventDate = new Date('2027-01-22T13:00:00+05:00').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, eventDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 
-            function drawPetals() {
-                ctx.clearRect(0, 0, width, height);
-                petals.forEach(p => {
-                    p.y += p.speedY;
-                    p.x += p.speedX + Math.sin(p.angle) * 0.35;
-                    p.angle += p.spin;
-                    if (p.y > height + 12) {
-                        p.y = -12;
-                        p.x = Math.random() * width;
-                    }
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.angle);
-                    ctx.globalAlpha = p.opacity;
-                    ctx.fillStyle = p.color;
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                });
-                requestAnimationFrame(drawPetals);
-            }
+    // .ics Calendar Download
+    function downloadICS() {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        'DTSTART:20270122T080000Z',
+        'DTEND:20270122T110000Z',
+        'SUMMARY:Barat Celebration - Muhammad Ahmad & Daughter of Tariq Mehmood (Niazi)',
+        'LOCATION:Taj Mahal Marquee, Samundari Road, Faisalabad',
+        'DESCRIPTION:You are warmly invited to the Barat celebration.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'barat-invitation-22-jan.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
 
-            window.onload = function () {
-                drawPetals();
-            };
-        })();
-    </script>
+    // Soft Ambient Harp/Melody via Web Audio API
+    let audioCtx = null;
+    let isPlaying = false;
+    let musicInterval = null;
+    const notes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66];
+    let noteIdx = 0;
+
+    function playNote() {
+      if (!audioCtx || !isPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = notes[noteIdx % notes.length];
+      noteIdx++;
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.9);
+    }
+
+    function toggleMusic() {
+      const icon = document.getElementById('music-icon');
+      if (!isPlaying) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        icon.textContent = '⏸';
+        playNote();
+        musicInterval = setInterval(playNote, 950);
+      } else {
+        isPlaying = false;
+        icon.textContent = '♪';
+        clearInterval(musicInterval);
+      }
+    }
+  </script>
 </body>
 </html>
